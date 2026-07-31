@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A0F26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>who is more pretty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E0B1B;
+    --plum:#2A0F26;
+    --plum-2:#431A3B;
+    --wine:#7A2748;
+    --blush:#F2AEC6;
+    --gold:#E7B84E;
+    --gold-dim:#8A6A2C;
+    --cream:#FBEFE3;
+
+    --size: min(84vw, 68vh, 420px);
+    --ring-r: calc(var(--size) / 2 + 26px);
+    --display: "Fraunces", "Georgia", "Times New Roman", serif;
+    --util: "Manrope", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    overscroll-behavior:none;
+    touch-action:manipulation;
+  }
+
+  body{
+    margin:0;
+    height:100dvh;
+    background:
+      radial-gradient(120% 90% at 50% 8%, #4A1D40 0%, var(--plum) 46%, var(--ink) 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:var(--util);
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    align-items:center;
+    justify-items:center;
+    padding:calc(var(--safe-top) + 16px) 18px calc(var(--safe-bottom) + 14px);
+    text-align:center;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+
+  /* ---------- title ---------- */
+  h1{
+    margin:0;
+    font-family:var(--display);
+    font-weight:400;
+    line-height:.92;
+    letter-spacing:.01em;
+  }
+  h1 .small{
+    display:block;
+    font-size:clamp(13px, 3.6vw, 20px);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-family:var(--util);
+    font-weight:600;
+    color:#F7C4D6;
+    margin-bottom:.4em;
+    margin-right:-.16em;
+  }
+  h1 .big{
+    display:block;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(44px, 14vw, 96px);
+    background:linear-gradient(180deg, #FFF6E2 0%, #F5CE72 55%, #D3A03A 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- wheel ---------- */
+  .stage{
+    position:relative;
+    width:var(--size);
+    height:var(--size);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .stage:active{ transform:scale(.98); }
+  .stage:focus-visible{ outline:3px solid var(--blush); outline-offset:14px; border-radius:50%; }
+
+  .bulbs{ position:absolute; inset:0; pointer-events:none; }
+  .bulb{
+    position:absolute; left:50%; top:50%;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--gold-dim);
+    box-shadow:0 0 0 1px rgba(0,0,0,.35);
+    transition:background .18s ease, box-shadow .18s ease;
+  }
+  .bulb.lit{
+    background:#FFE9AE;
+    box-shadow:0 0 10px 3px rgba(231,184,78,.75), 0 0 24px 8px rgba(231,184,78,.25);
+  }
+
+  .rim{
+    position:absolute; inset:0;
+    border-radius:50%;
+    padding:12px;
+    background:conic-gradient(from 210deg, #6D4E16, #F0CE7A, #8A6A2C, #FFE9AE, #6D4E16);
+    box-shadow:
+      0 24px 60px rgba(0,0,0,.55),
+      inset 0 0 0 1px rgba(0,0,0,.35);
+  }
+
+  .wheel{
+    width:100%; height:100%;
+    border-radius:50%;
+    position:relative;
+    overflow:hidden;
+    background-image:
+      repeating-conic-gradient(from -0.35deg, rgba(255,231,178,.85) 0 .7deg, transparent .7deg 45deg),
+      conic-gradient(
+        var(--blush) 0deg 45deg,
+        var(--wine) 45deg 90deg,
+        var(--blush) 90deg 135deg,
+        var(--wine) 135deg 180deg,
+        var(--blush) 180deg 225deg,
+        var(--wine) 225deg 270deg,
+        var(--blush) 270deg 315deg,
+        var(--wine) 315deg 360deg
+      );
+    will-change:transform;
+  }
+  .wheel::after{
+    content:"";
+    position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle at 50% 32%, rgba(255,255,255,.22), transparent 58%);
+    pointer-events:none;
+  }
+
+  .label{ position:absolute; inset:0; }
+  .label span{
+    position:absolute; left:50%; top:16%;
+    transform:translate(-50%,-50%) rotate(90deg);
+    font-family:var(--util);
+    font-weight:800;
+    font-size:clamp(14px, 4vw, 21px);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .label.saad span{ color:#4A0B27; }
+  .label.haram span{ color:#FFF4E4; text-shadow:0 1px 2px rgba(60,10,32,.5); }
+
+  .hub{
+    position:absolute;
+    width:19%; height:19%;
+    border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, #FFF0C9, var(--gold) 45%, #7A5717 100%);
+    box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 0 0 3px rgba(42,15,38,.7);
+    display:grid; place-items:center;
+    z-index:3;
+  }
+  .hub b{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(17px,4.6vw,28px);
+    color:#4A1129;
+  }
+
+  .pointer{
+    position:absolute;
+    top:-16px; left:50%;
+    width:30px; height:46px;
+    margin-left:-15px;
+    z-index:4;
+    transform-origin:50% 12%;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));
+  }
+  .pointer i{
+    display:block; width:100%; height:100%;
+    background:linear-gradient(180deg, #FFE9AE, var(--gold) 55%, #8A6A2C);
+    clip-path:polygon(50% 100%, 0 24%, 18% 0, 82% 0, 100% 24%);
+  }
+
+  /* ---------- controls + result ---------- */
+  .controls{
+    width:100%;
+    max-width:440px;
+    display:flex; flex-direction:column; align-items:center;
+    gap:14px;
+  }
+
+  button.spin{
+    width:100%;
+    min-height:58px;
+    font-family:var(--util);
+    font-size:17px; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase;
+    color:#3A0F26;
+    background:linear-gradient(180deg,#FFEDBE, var(--gold) 62%, #C89732);
+    border:none; border-radius:999px;
+    padding:16px 28px;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .12s ease, box-shadow .15s ease, opacity .2s ease;
+  }
+  @media (hover:hover){
+    button.spin:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.6); }
+  }
+  button.spin:active{ transform:scale(.965); box-shadow:0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.6); }
+  button.spin:focus-visible{ outline:3px solid var(--blush); outline-offset:4px; }
+  button.spin[disabled]{ opacity:.45; cursor:default; transform:none; }
+
+  .result{
+    min-height:70px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .result .hint{
+    margin:0;
+    font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+    color:rgba(251,239,227,.78); font-weight:600;
+  }
+  .result .winner{
+    margin:0;
+    font-family:var(--display); font-style:italic; font-weight:700;
+    font-size:clamp(36px, 10vw, 60px);
+    line-height:1;
+    color:var(--cream);
+    opacity:0; transform:translateY(10px) scale(.96);
+    transition:opacity .5s ease, transform .5s cubic-bezier(.2,.9,.25,1);
+  }
+  .result .winner.show{ opacity:1; transform:none; }
+  .result .sub{
+    margin:0;
+    font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#F7C4D6; opacity:0; transition:opacity .5s ease .12s;
+  }
+  .result .sub.show{ opacity:1; }
+
+  /* short phones: pull the title back further */
+  @media (max-height:680px){
+    h1 .big{ font-size:clamp(38px, 12vw, 64px); }
+    h1 .small{ font-size:12px; margin-bottom:.3em; }
+    .result{ min-height:60px; }
+    .result .winner{ font-size:clamp(30px, 9vw, 46px); }
+  }
+
+  /* phone held sideways: wheel beside the controls */
+  @media (orientation:landscape) and (max-height:520px){
+    :root{ --size:min(62vh, 300px); --ring-r:calc(var(--size)/2 + 20px); }
+    body{
+      grid-template-rows:1fr;
+      grid-template-columns:auto 1fr;
+      column-gap:26px;
+      align-content:center;
+    }
+    h1{ display:none; }
+    .stage{ grid-row:1; grid-column:1; }
+    .controls{ grid-column:2; grid-row:1; align-self:center; max-width:340px; }
+    .controls::before{
+      content:"Who is more pretty";
+      font-family:var(--display); font-style:italic; font-weight:700;
+      font-size:30px; color:#F5CE72;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .wheel{ transition-duration:.6s !important; }
+    .bulb{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>
+    <span class="small">who is more</span>
+    <span class="big">pretty</span>
+  </h1>
+
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Tap the wheel to spin">
+    <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+    <div class="rim">
+      <div class="wheel" id="wheel" role="img" aria-label="Prize wheel with eight zones alternating between Saad and Haram"></div>
+    </div>
+    <div class="hub" aria-hidden="true"><b>?</b></div>
+    <div class="pointer" id="pointer" aria-hidden="true"><i></i></div>
+  </div>
+
+  <div class="controls">
+    <div class="result">
+      <p class="hint" id="hint">Tap the wheel</p>
+      <p class="winner" id="winner" aria-hidden="true"></p>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button class="spin" id="spinBtn">Spin the wheel</button>
+    <p aria-live="polite" class="sr" id="live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);"></p>
+  </div>
+
+<script>
+(() => {
+  const SECTORS = 8;
+  const SEG = 360 / SECTORS;
+  const NAMES = ["Saad","Haram","Saad","Haram","Saad","Haram","Saad","Haram"];
+  const WIN_INDEXES = [1,3,5,7];           // the Haram zones
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const wheel   = document.getElementById("wheel");
+  const stage   = document.getElementById("stage");
+  const bulbs   = document.getElementById("bulbs");
+  const pointer = document.getElementById("pointer");
+  const btn     = document.getElementById("spinBtn");
+  const hint    = document.getElementById("hint");
+  const winner  = document.getElementById("winner");
+  const sub     = document.getElementById("sub");
+  const live    = document.getElementById("live");
+
+  // --- build the eight labels -------------------------------------------
+  NAMES.forEach((name, i) => {
+    const el = document.createElement("div");
+    el.className = "label " + name.toLowerCase();
+    el.style.transform = `rotate(${i * SEG + SEG / 2}deg)`;
+    el.innerHTML = `<span>${name}</span>`;
+    wheel.appendChild(el);
+  });
+
+  // --- build the bulb ring ----------------------------------------------
+  const BULBS = 20;
+  const bulbEls = [];
+  for (let i = 0; i < BULBS; i++) {
+    const b = document.createElement("span");
+    b.className = "bulb";
+    b.style.transform =
+      `translate(-50%,-50%) rotate(${i * (360 / BULBS)}deg) translateY(calc(-1 * var(--ring-r)))`;
+    bulbs.appendChild(b);
+    bulbEls.push(b);
+  }
+
+  let chase = null;
+  function startChase() {
+    let n = 0;
+    chase = setInterval(() => {
+      bulbEls.forEach((b, i) => b.classList.toggle("lit", (i + n) % 3 === 0));
+      n++;
+    }, 110);
+  }
+  function stopChase(flash) {
+    clearInterval(chase); chase = null;
+    bulbEls.forEach(b => b.classList.toggle("lit", !!flash));
+  }
+  function celebrate() {
+    let count = 0;
+    const t = setInterval(() => {
+      bulbEls.forEach(b => b.classList.toggle("lit", count % 2 === 0));
+      if (++count > 7) { clearInterval(t); bulbEls.forEach(b => b.classList.add("lit")); }
+    }, 150);
+  }
+
+  // --- spin --------------------------------------------------------------
+  let rotation = 0;
+  let spinning = false;
+
+  function buzz(pattern) {
+    if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+  }
+
+  function tickPointer() {
+    buzz(8);
+    pointer.animate(
+      [{ transform: "rotate(0deg)" }, { transform: "rotate(-13deg)" }, { transform: "rotate(0deg)" }],
+      { duration: 110, easing: "ease-out" }
+    );
+  }
+
+  function watchTicks(duration) {
+    const m0 = new DOMMatrixReadOnly(getComputedStyle(wheel).transform);
+    let last = Math.floor(((Math.atan2(m0.b, m0.a) * 180 / Math.PI) + 360) % 360 / SEG);
+    const end = performance.now() + duration + 60;
+    (function loop(now) {
+      const m = new DOMMatrixReadOnly(getComputedStyle(wheel).transform);
+      const deg = ((Math.atan2(m.b, m.a) * 180 / Math.PI) + 360) % 360;
+      const zone = Math.floor(deg / SEG);
+      if (zone !== last) { tickPointer(); last = zone; }
+      if (now < end) requestAnimationFrame(loop);
+    })(performance.now());
+  }
+
+  function spin() {
+    if (spinning) return;
+    spinning = true;
+    btn.disabled = true;
+    btn.textContent = "Spinning…";
+    winner.classList.remove("show");
+    sub.classList.remove("show");
+    hint.style.display = "none";
+
+    const target = WIN_INDEXES[Math.floor(Math.random() * WIN_INDEXES.length)];
+    const centre  = target * SEG + SEG / 2;
+    const jitter  = (Math.random() * 2 - 1) * 13;          // stop off-centre, never off-zone
+    const landing = ((-(centre + jitter)) % 360 + 360) % 360;
+    const turns   = reduce ? 1 : 6 + Math.floor(Math.random() * 3);
+    const dur     = reduce ? 600 : 6400;
+
+    let next = rotation - (rotation % 360) + turns * 360 + landing;
+    while (next <= rotation + 360) next += 360;
+    rotation = next;
+
+    wheel.style.transition = `transform ${dur}ms cubic-bezier(.13,.72,.06,1)`;
+    wheel.style.transform  = `rotate(${rotation}deg)`;
+
+    if (!reduce) { startChase(); watchTicks(dur); }
+
+    setTimeout(() => {
+      const name = NAMES[target];
+      stopChase(false);
+      celebrate();
+      buzz([0, 60, 70, 60, 70, 140]);
+      winner.textContent = name + ".";
+      winner.classList.add("show");
+      sub.textContent = "The wheel has spoken";
+      sub.classList.add("show");
+      live.textContent = "The wheel landed on " + name;
+      btn.textContent = "Spin again";
+      btn.disabled = false;
+      spinning = false;
+    }, dur + 80);
+  }
+
+  btn.addEventListener("click", spin);
+  stage.addEventListener("click", spin);
+  stage.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); spin(); }
+  });
+  document.addEventListener("gesturestart", e => e.preventDefault());
+})();
+</script>
+</body>
+</html>
